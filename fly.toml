@@ -1,0 +1,33 @@
+# Tiba na Fly.io — região Ashburn (iad), a mais barata disponível na conta.
+# O nome do app é global: se `tiba-patrick` já existir, troque aqui e ao criar.
+# Antes do primeiro deploy: crie o volume `data` (ver DEPLOY.md).
+# Sempre use `--ha=false` no deploy: 1 máquina só (o padrão cria 2 e estoura o SQLite).
+app = "tiba-patrick"
+primary_region = "iad"
+
+[env]
+  BACKEND_HOST = "0.0.0.0"
+  BACKEND_PORT = "8000"
+  SERVE_STATIC = "1"
+  DB_PATH = "/data/cache.db"
+  ANEXOS_DIR = "/data/anexos"
+  AUTH_DB_PATH = "/data/auth.db"
+  USERS_DIR = "/data/users"
+  COOKIE_SECURE = "1"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  # Serverless-like: para quando ninguém usa e acorda na próxima requisição.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"

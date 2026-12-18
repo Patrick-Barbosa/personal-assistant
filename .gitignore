@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+__pycache__/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Tauri and Rust
+src-tauri/target/
+motor_wake_word/target/
+poc_native_overlay/target/
+.fastembed_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+
+# Local-only (nunca commitar — regras pessoais da máquina)
+AGENTS.md
+
+# Dados pessoais/locais (produção fica na Fly; nunca commitar)
+cofres/
+
+# SQLite Cache & Backups
+*.db.bak
+*.db.pre_reset_backup
+
+# Tooling local (skills, diagnósticos)
+.opencode/
+
+# Docs de referência local (design.md vive no disco, fora do git)
+docs/

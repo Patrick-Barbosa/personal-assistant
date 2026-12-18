@@ -1,0 +1,84 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["DESIGN.md"],
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      "logs/**",
+      "**/__pycache__/**",
+      ".venv/**",
+      "cofres/**/*.db*",
+      "*.db-shm",
+      "*.db-wal",
+      "cofres/obsidian/**",
+      "cofres/default/**"
+    ]
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "ask" },
+
+    { "action": "question", "resource": "*", "effect": "allow" },
+    { "action": "execute", "resource": "*", "effect": "allow" },
+    { "action": "subagent", "resource": "*", "effect": "allow" },
+
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*cache.db*", "effect": "deny" },
+    { "action": "read", "resource": "*.db-shm", "effect": "deny" },
+    { "action": "read", "resource": "*.db-wal", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "cofres/obsidian/**", "effect": "deny" },
+    { "action": "edit", "resource": "cofres/obsidian/*", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "edit", "resource": "*cache.db*", "effect": "deny" },
+    { "action": "edit", "resource": "*.db-shm", "effect": "deny" },
+    { "action": "edit", "resource": "*.db-wal", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.example", "effect": "allow" },
+    { "action": "edit", "resource": "dist/**", "effect": "deny" },
+    { "action": "edit", "resource": "dist/*", "effect": "deny" },
+    { "action": "edit", "resource": "node_modules/**", "effect": "deny" },
+    { "action": "edit", "resource": "node_modules/*", "effect": "deny" },
+    { "action": "edit", "resource": "logs/**", "effect": "deny" },
+    { "action": "edit", "resource": "logs/*", "effect": "deny" },
+    { "action": "edit", "resource": "*.log", "effect": "deny" },
+
+    { "action": "glob", "resource": "*", "effect": "allow" },
+
+    { "action": "grep", "resource": "*", "effect": "allow" },
+
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm build *", "effect": "allow" },
+    { "action": "shell", "resource": "pnpm dev *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 backend/smoke_test.py *", "effect": "allow" },
+    { "action": "shell", "resource": ".venv/bin/python backend/smoke_test.py *", "effect": "allow" },
+    { "action": "shell", "resource": "sh start_web.sh *", "effect": "allow" },
+    { "action": "shell", "resource": "tinyspec *", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "rmdir *", "effect": "deny" },
+    { "action": "shell", "resource": "cat *.env*", "effect": "deny" },
+    { "action": "shell", "resource": "head *.env*", "effect": "deny" },
+    { "action": "shell", "resource": "tail *.env*", "effect": "deny" },
+    { "action": "shell", "resource": "sqlite3 *cache.db*", "effect": "deny" },
+
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "~/.agents/skills/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.claude/skills/*", "effect": "allow" },
+
+    { "action": "skill", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "frontend-design", "effect": "deny" },
+    { "action": "skill", "resource": "redesign-existing-projects", "effect": "deny" },
+    { "action": "skill", "resource": "ui-ux-pro-max", "effect": "deny" },
+
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "ask" }
+  ]
+}

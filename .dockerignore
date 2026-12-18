@@ -1,0 +1,22 @@
+# Não vai para a imagem: segredos, dados pessoais e artefatos locais.
+.git
+.gitignore
+.env
+.env.*
+node_modules
+dist
+.venv
+__pycache__
+*.pyc
+cofres
+docs
+.opencode
+.specs
+AGENTS.md
+DESIGN.md
+SKILLS.md
+opencode.json
+to-do.md
+logs
+*.db
+*.db-*
